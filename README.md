@@ -32,6 +32,10 @@ and read sample documents from `data/`. Open any notebook and run all cells.
 - `notebooks/07_B_detection.ipynb`
 - `notebooks/07_C_arbiter.ipynb`
 - `notebooks/07_retrieval.ipynb`
+- `notebooks/08_A_contract.ipynb`
+- `notebooks/08_B_prompt.ipynb`
+- `notebooks/08_C_validation.ipynb`
+- `notebooks/08_generation.ipynb`
 
 Every section in a notebook links back to the matching section of the published
 article. To understand a step, read the article.
