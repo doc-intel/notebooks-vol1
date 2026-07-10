@@ -74,6 +74,16 @@ from lib.parsing.pdf.doc_context import (
     build_summary,
 )
 
+# PDF table extraction with multi-page fragment grouping (pdfplumber-based).
+# Complements the fitz-derived line_df / span_df with a purpose-built table
+# stream : financial reports and long schedules of fees routinely span a
+# single logical table across several pages.
+from lib.parsing.pdf.tables import (
+    PdfTableFragment,
+    detect_fragmented_tables,
+    extract_all_tables,
+)
+
 
 def parse_pdf(
     pdf_path: str | Path,
