@@ -322,6 +322,26 @@ def combine_ca_bundle(*enterprise_ca_paths: str, out_path: str | None = None) ->
     return out_path
 
 
+def _azure_openai_v1_base_url(base_url: str | None) -> str | None:
+    """Point a bare Azure OpenAI resource endpoint at its OpenAI-compatible
+    ``/openai/v1/`` surface.
+
+    Convention here : we always use the plain ``OpenAI`` client, **never**
+    ``AzureOpenAI``. A plain client posts to ``{base_url}/chat/completions``, so
+    against a bare ``https://<res>.openai.azure.com/`` root it hits the wrong
+    path and Azure answers 404. Azure exposes an OpenAI-v1-compatible surface at
+    ``/openai/v1/`` (``model`` = deployment name, no ``api-version`` juggling),
+    which the plain client routes correctly. Non-Azure hosts and endpoints that
+    already carry an ``/openai/v1`` (or any explicit) path are left untouched.
+    """
+    if not base_url:
+        return base_url
+    trimmed = base_url.rstrip("/")
+    if trimmed.endswith(".openai.azure.com"):
+        return trimmed + "/openai/v1/"
+    return base_url
+
+
 def default_client(
     *,
     ca_bundle: str | None = None,
@@ -347,7 +367,7 @@ def default_client(
     """
     kwargs: dict[str, Any] = {
         "api_key": os.getenv("API_KEY") or os.getenv("OPENAI_API_KEY"),
-        "base_url": os.getenv("BASE_URL") or os.getenv("OPENAI_BASE_URL"),
+        "base_url": _azure_openai_v1_base_url(os.getenv("BASE_URL") or os.getenv("OPENAI_BASE_URL")),
         "timeout": 180.0,
     }
     resolved = resolve_ca_bundle(ca_bundle, verify)

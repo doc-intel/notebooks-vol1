@@ -36,6 +36,7 @@ and read sample documents from `data/`. Open any notebook and run all cells.
 - `notebooks/08_B_prompt.ipynb`
 - `notebooks/08_C_validation.ipynb`
 - `notebooks/08_generation.ipynb`
+- `notebooks/09_upgrading_mini_rag.ipynb`
 
 Every section in a notebook links back to the matching section of the published
 article. To understand a step, read the article.
