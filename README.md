@@ -48,7 +48,7 @@ published so far. To get the **complete package** — every article's full prose
 notebook plus the whole production `docintel` codebase (all four bricks, the
 dispatcher, the schemas, the pre-built corpus) — buy it on the Ko-fi shop:
 
-**https://ko-fi.com/angelashi/shop**
+**https://ko-fi.com/s/8cb0ae941f**
 
 You get the complete notebooks and the complete source, updated as new articles
 ship.
