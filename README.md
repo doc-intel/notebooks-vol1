@@ -41,11 +41,17 @@ and read sample documents from `data/`. Open any notebook and run all cells.
 Every section in a notebook links back to the matching section of the published
 article. To understand a step, read the article.
 
-## Support
+## Get the complete package
 
-These notebooks ship a runnable slice of the code. **For the complete code**
-(every brick in production-shaped form, the dispatcher, the schemas), get in
-touch on Ko-fi: https://ko-fi.com/angelashi
+These notebooks are a runnable **slice**: code-only companions to the articles
+published so far. To get the **complete package** — every article's full prose
+notebook plus the whole production `docintel` codebase (all four bricks, the
+dispatcher, the schemas, the pre-built corpus) — buy it on the Ko-fi shop:
+
+**https://ko-fi.com/angelashi/shop**
+
+You get the complete notebooks and the complete source, updated as new articles
+ship.
 
 ## License
 
